@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  תבנית-אב · חוזה התקשרות לבניית פורטל / מערכת קורס דיגיטלי
+  ------------------------------------------------------------
+  איך משתמשים:
+  1. מלא את כל השדות הצהובים (מסומנים [ ]) — אפשר ללחוץ עליהם ולכתוב ישר בדפדפן.
+  2. התאם את סעיף "השירות" ו"מה אינו כלול" לפרויקט הספציפי.
+  3. עדכן את סכומי התשלום ואת התאריכים.
+  4. כל צד חותם במשבצת שלו ולוחץ "חתום והורד עותק".
+  מקור המודל: הסכם אוריאן כהן ("הדרך ל-50K").
+  ============================================================
+-->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>הסכם התקשרות · עופר לוי · ההצלחה מתחילה מבפנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{ --ink:#1a222e; --muted:#5a6675; --line:#e3e8ee; --navy:#1c2635; --gold:#b8932f; --soft:#f6f8fa; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#eef1f4;color:var(--ink);font-family:'Heebo',sans-serif;line-height:1.7;direction:rtl;padding:24px 14px}
+  .page{max-width:780px;margin:0 auto;background:#fff;border-radius:8px;box-shadow:0 8px 40px rgba(0,59,70,.10);padding:0 0 50px}
+
+  .actbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px;display:flex;gap:10px;justify-content:center;border-radius:8px 8px 0 0}
+  .actbar button{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:11px 26px;font-family:'Heebo';font-weight:700;font-size:14.5px;cursor:pointer}
+  .actbar button:active{transform:translateY(1px)}
+
+  .tplnote{background:#fff8e1;border-bottom:1px solid #f0e0a8;color:#6b5a12;font-size:12.5px;padding:9px 14px;text-align:center}
+  .tplnote b{color:#4a3f0a}
+
+  .inner{padding:14px 50px}
+  .doc-head{text-align:center;border-bottom:3px solid var(--navy);padding-bottom:22px;margin-bottom:28px;position:relative}
+  .doc-head::after{content:"";position:absolute;bottom:-3px;right:0;width:110px;height:3px;background:var(--gold)}
+  .doc-head .kick{letter-spacing:5px;font-size:12px;color:var(--gold);font-weight:700;margin-bottom:8px}
+  .doc-head h1{font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:27px;color:var(--navy);line-height:1.3}
+  .doc-head .sub{font-size:14px;color:var(--muted);margin-top:8px}
+
+  .parties{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin-bottom:14px;font-size:14.5px}
+  .parties .row{padding:4px 0}
+  .parties .row b{color:var(--navy)}
+  .lead{font-size:14.5px;color:var(--muted);margin-bottom:8px}
+
+  h2.sec{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:18px;color:var(--navy);margin:26px 0 8px;display:flex;align-items:center;gap:9px}
+  h2.sec .n{flex:none;width:27px;height:27px;border-radius:7px;background:var(--navy);color:#fff;font-family:'Heebo';font-size:14px;font-weight:700;display:grid;place-items:center}
+  ul.t{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  ul.t li{position:relative;padding-inline-start:20px;font-size:15px;color:#27313d}
+  ul.t li::before{content:"";position:absolute;inset-inline-start:3px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  ul.x li::before{background:#c0392b;border-radius:1px}
+  p.t{font-size:15px;color:#27313d;margin:6px 0}
+
+  .fill{display:inline-block;min-width:120px;border-bottom:1.5px dotted var(--navy);color:#8a6d00;background:#fff8e1;text-align:center;padding:1px 8px;border-radius:3px 3px 0 0;font-weight:600}
+  .fill:focus{outline:2px solid var(--gold);background:#fffdf3}
+  table.pay{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+  table.pay td{border:1px solid var(--line);padding:10px 13px}
+  table.pay td.k{background:var(--soft);font-weight:700;color:var(--navy);width:42%}
+  .note{background:var(--soft);border-inline-start:4px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:13px;color:var(--muted);margin:10px 0}
+  .note.warm{background:#fbf6ea;color:#6a5a2e}
+
+  .sign{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px;padding-top:24px;border-top:2px solid var(--line)}
+  .sign .role{font-size:13.5px;color:var(--navy);font-weight:700;margin-bottom:8px}
+  .pad{border:1px dashed #b8c2cd;border-radius:8px;background:#fcfdfe;width:100%;height:120px;touch-action:none;cursor:crosshair;display:block}
+  .pad-actions{margin:5px 0 4px}
+  .pad-actions button{background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;font-family:'Heebo'}
+  .pad-actions .dlbtn{background:var(--navy);color:#fff;text-decoration:none;border-radius:7px;padding:8px 14px;font-weight:700;font-size:12.5px}
+  .actbar #statusText{font-size:13.5px;font-weight:600;color:var(--navy)}
+  .sign .ln{font-size:12.5px;color:var(--muted)}
+  .sign .nm{font-weight:700;color:var(--navy);font-size:14.5px}
+
+  .foot{text-align:center;color:#9aa6b2;font-size:12px;margin-top:30px}
+  .foot b{color:var(--muted)}
+
+  .appendix{margin-top:34px;padding-top:24px;border-top:2px dashed var(--line)}
+  .appendix .ap-kick{letter-spacing:4px;font-size:11px;color:var(--gold);font-weight:700;margin-bottom:4px}
+  .appendix h2.ap-title{font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:21px;color:var(--navy);line-height:1.3}
+  h3.subsec{font-family:'Heebo';font-weight:700;font-size:15.5px;color:var(--navy);margin:20px 0 5px;display:flex;gap:8px;align-items:baseline}
+  h3.subsec .sn{flex:none;width:22px;height:22px;border-radius:6px;background:var(--gold);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:700}
+  .appendix p.t{font-size:14px;color:#3a4451;text-align:justify}
+
+  .actbar #editBtn{background:var(--gold)}
+  body.editing .inner{box-shadow:inset 0 0 0 2px #f0e0a8;border-radius:6px}
+  body.editing .inner [contenteditable="true"]{cursor:text}
+
+  @media(max-width:560px){ .inner{padding:14px 22px} .sign{grid-template-columns:1fr;gap:22px} }
+  @media print{ .actbar,.no-pdf{display:none!important} body{background:#fff;padding:0} .page{box-shadow:none} }
+</style>
+</head>
+<body>
+<div class="page" id="doc">
+
+  <div class="tplnote no-pdf">📄 <b>טיוטה לעיון</b> · לחץ "מצב עריכה" כדי לשנות כל טקסט · מלא את השדות הצהובים (תאריך ואימייל) · ואז חתמו והורידו PDF נקי.</div>
+
+  <div class="actbar no-pdf" id="statusBar">
+    <button type="button" id="editBtn" onclick="toggleEdit()">✏️ מצב עריכה</button>
+    <span id="statusText">✍️ לחתימת שני הצדדים · כל צד חותם במשבצת שלו ומוריד עותק PDF</span>
+  </div>
+
+  <div class="inner">
+    <div class="doc-head">
+      <div class="kick">הסכם התקשרות</div>
+      <h1>בניית מערכת למידה ושיווק · ההצלחה מתחילה מבפנים</h1>
+      <div class="sub">נחתם ביום <span class="fill" contenteditable="true">___ / ___ / 2026</span></div>
+    </div>
+
+    <div class="parties">
+      <div class="row"><b>נותן השירות:</b> הילל אקנין</div>
+      <div class="row"><b>הלקוח:</b> עופר לוי, ההצלחה מתחילה מבפנים · <span class="fill" contenteditable="true">[אימייל]</span> · 054-2288440</div>
+      <div class="row"><b>איש קשר מטעם הלקוח:</b> אורי בכשטיין, מנהל התוכניות</div>
+    </div>
+    <p class="lead">הסכם זה מסכם את השירות שנותן השירות יספק ללקוח, את התמורה, את חובות הצדדים ואת אופן שיתוף הפעולה ביניהם. הוא נשען על פגישת ההיכרות מיום 10.12.2026.</p>
+
+    <h2 class="sec"><span class="n">1</span> מטרת הפרויקט</h2>
+    <p class="t">להעביר את הלמידה, השיווק והדיוור של הלקוח, שמתנהלים היום בכמה מערכות נפרדות (Schooler, רב מסר ועוד), למערכת אחת, בבעלות הלקוח ועל התשתיות שלו. המערכת תשפר את חוויית הלמידה, תאפשר מעקב מלא אחרי הלומדים ותתמוך במכירה של התוכניות.</p>
+    <div class="note warm">📌 <b>מערכת אחת</b> · הסכם זה עוסק בבניית <b>מערכת אחת בלבד</b>, כפי שהיא מוגדרת בסעיף 2 ובמסמך האפיון. מערכת נוספת, אתר נוסף, אפליקציה או מוצר נפרד אינם חלק מהסכם זה ויחייבו הסכם נפרד.</div>
+
+    <h2 class="sec"><span class="n">2</span> מה נבנה</h2>
+    <ul class="t">
+      <li><b>פורטל למידה</b> · ספריית וידאו מסודרת לכל התכנים (הסרטונים נשארים ב-Bunny של הלקוח), תרגילים וחומרים מתחת לכל שיעור, ומקום לשאלות ותשובות מתחת לכל סרטון. כניסה אישית עם חשבון Google, ואפשרות להתקין את הפורטל בטלפון כמו אפליקציה, בלי חנות אפליקציות.</li>
+      <li><b>דשבורד ניהול</b> · נרשמים, לקוחות משלמים, מקורות תנועה, ההתקדמות של כל לומד (אילו שיעורים למד ואיפה נעצר), וזיהוי לומדים שצריכים עידוד, במיוחד בשבועות הראשונים.</li>
+      <li><b>שיווק בתוך המערכת</b> · דפי נחיתה ופופאפים בתוך התכנים החינמיים שמובילים לתוכנית המרכזית, עם מדידה של חשיפות והמרות לכל פופאפ ודף.</li>
+      <li><b>דיוור במקום רב מסר</b> · מיילים שיוצאים מהדומיין של הלקוח דרך Resend. סגמנטים לפי התנהגות (למשל בוגרים, לומדים פעילים, נרשמים קרים), ציון פנימי לכל משתמש, ומסעות מיילים שונים לפי הציון. נותן השירות בונה את המנגנון, ותוכן המיילים מסופק על ידי הלקוח. העברת רשימת אנשי הקשר הקיימת מרב מסר, כולל התיוגים שקיימים בה.</li>
+      <li><b>שותפים והפניות</b> · מנגנון שמעודד לומדים להמליץ לחברים ולמשפחה, עם מעקב אחרי מי הביא את מי.</li>
+      <li><b>קהילה</b> · כרטיס אישי לכל משתמש ודיונים סביב התכנים, בדומה ל-Skool.</li>
+      <li><b>גיימיפיקציה</b> · מנגנון תגמולים שפותח תכנים או סדנאות למי שפעיל בפורטל.</li>
+      <li><b>ניהול מהוואטסאפ ומ-Claude</b> · בוט וואטסאפ שעונה על שאלות ניהול (כמה נרשמו, אחוזי המרה ועוד), וחיבור MCP שמאפשר לסוכן AI של הלקוח לעבוד ישירות על המערכת.</li>
+      <li><b>חיבור ל-Monday</b> · סנכרון הלידים והרוכשים ל-Monday של הלקוח, דרך ה-API שלה.</li>
+      <li><b>ליווי בבנייה</b> · פגישת עדכון שבועית קצרה (כ-30 דקות) ועדכונים שוטפים בין הפגישות.</li>
+    </ul>
+    <div class="note">📋 <b>אפיון לפני בנייה</b> · בתחילת העבודה הצדדים יסכמו יחד מסמך אפיון קצר: המסכים, המסלולים והפירוט של כל רכיב ברשימה למעלה. מסמך האפיון המאושר הוא ההגדרה המחייבת של מה שנבנה במסגרת הסכם זה.</div>
+
+    <h2 class="sec"><span class="n">3</span> אחריות ותמיכה</h2>
+    <ul class="t">
+      <li><b>חצי שנה אחריות מלאה</b> · במשך שישה חודשים מעליית המערכת לאוויר, נותן השירות מטפל בכל תקלה טכנית במערכת שבנה, ללא תוספת תשלום.</li>
+      <li><b>שלושה חודשי תמיכה טכנית ללומדים</b> · בשלושת החודשים הראשונים מהעברת הלומדים למערכת, פניות טכניות של לומדים (כמו "אני לא מצליח להיכנס") מועברות לנותן השירות דרך כפתור "יש לי בעיה" בפורטל, והוא מטפל בהן.</li>
+      <li><b>שעות פעילות</b> · התמיכה ניתנת בימים א'-ה' בשעות העבודה המקובלות.</li>
+      <li><b>מה לא נחשב תקלה</b> · שינויים, תוספות ופיצ'רים חדשים אחרי שהמערכת עלתה. אלה אינם כלולים, ומתומחרים בנפרד (סעיף 5).</li>
+    </ul>
+
+    <h2 class="sec"><span class="n">4</span> מה אינו כלול</h2>
+    <ul class="t x">
+      <li><b>כתיבת תוכן וקופי</b> · נותן השירות אינו כותב תוכן או קופי. כל התכנים, הטקסטים, הקופי השיווקי (לדפי נחיתה, פופאפים והודעות) ותוכן המיילים <b>מסופקים על ידי הלקוח</b>, ונותן השירות מטמיע אותם במערכת.</li>
+      <li>צילום ועריכת וידאו · הסרטונים מסופקים על ידי הלקוח כשהם מוכנים.</li>
+      <li>ניהול פרסום ממומן.</li>
+      <li>ניהול שוטף של הקהילה ומענה מקצועי ללומדים · נבנית התשתית, ההפעלה באחריות הלקוח.</li>
+      <li>עלויות של שירותי צד שלישי: אחסון, מסד נתונים, Resend, Bunny, מודלי AI, Monday וכדומה. כל החשבונות פתוחים על שם הלקוח, והוא משלם עליהם ישירות לפי הנפח.</li>
+      <li>רכיבים שאינם מופיעים במסמך האפיון המאושר.</li>
+    </ul>
+
+    <h2 class="sec"><span class="n">5</span> תמורה</h2>
+    <table class="pay">
+      <tr><td class="k">עלות הפרויקט</td><td><b>6,000 &#8362;</b>, כולל חצי שנה אחריות ושלושה חודשי תמיכה ללומדים</td></tr>
+    </table>
+    <ul class="t">
+      <li><b>עבודה נוספת</b> · עבודה מעבר לאפיון המאושר (שינויים, פיצ'רים חדשים, פרויקטים המשך) אינה כלולה בתמורה, ותתומחר בנפרד בהסכמה בכתב של שני הצדדים לפני תחילתה.</li>
+    </ul>
+
+    <h2 class="sec"><span class="n">6</span> לוח זמנים ואספקה</h2>
+    <ul class="t">
+      <li><b>תחילת לוח הזמנים</b> · לוח הזמנים ותאריך היעד נכנסים לתוקף רק מהמועד שבו התקבלו <b>כל</b> הגישות והחומרים הדרושים לעבודה מצד הלקוח, ומהמועד שבו אושר מסמך האפיון. כל עוד חסרים גישה או חומר מהותיים, תאריך היעד נדחה בהתאם.</li>
+      <li><b>עליית המערכת לאוויר</b> · תאריך היעד ייקבע בשיחת האפיון וירשם במסמך האפיון המאושר.</li>
+      <li><b>אספקה מצד הלקוח</b> · גישה לחשבונות ולמערכות הרלוונטיים (דומיין, אתר, Bunny, רב מסר, Monday, סליקה), וכל התכנים, הטקסטים והקופי הדרושים לבנייה, כשהם כתובים ומוכנים להטמעה.</li>
+      <li><b>עומסים</b> · המערכת נבנית כך שתוכל לשרת אלפי משתמשים בו זמנית, למשל סביב כנס. לפני אירוע גדול הלקוח יעדכן את נותן השירות לפחות שבועיים מראש, כדי שאפשר יהיה להתאים את התשתית. הרחבת התשתית לנפח גבוה כרוכה בעלות אצל ספקי התשתית, והיא על חשבון הלקוח.</li>
+    </ul>
+
+    <h2 class="sec"><span class="n">7</span> תקשורת ורצף עבודה</h2>
+    <p class="t">בנייה של מערכת טובה היא תהליך רציף. ככל שהמענה מהיר, הבנייה מהירה ומדויקת יותר. לכן הצדדים מסכימים:</p>
+    <ul class="t">
+      <li><b>מענה תוך 24 שעות</b> · הלקוח ישיב לכל פנייה, שאלה, בקשת חומר או רשימת תיקונים בתוך <b>24 שעות</b> בימי עבודה.</li>
+      <li><b>ערוץ קבוע</b> · התקשורת השוטפת מתנהלת בערוץ מוסכם אחד (קבוצת וואטסאפ של הפרויקט), כדי שכל ההחלטות והחומרים יהיו במקום אחד.</li>
+      <li><b>השפעת עיכובים</b> · עיכוב במענה או בהעברת חומרים מצד הלקוח מאריך את לוח הזמנים בהתאם, ואינו באחריות נותן השירות.</li>
+    </ul>
+
+    <h2 class="sec"><span class="n">8</span> בעלות</h2>
+    <ul class="t">
+      <li><b>בעלות</b> · המערכת, החשבונות, הדומיין והנתונים רשומים על שם הלקוח ובבעלותו מהיום הראשון. נותן השירות אינו טוען לבעלות בהם בשום שלב.</li>
+      <li><b>העברת שליטה</b> · עם השלמת הפרויקט נמסרות ללקוח כל ההרשאות, הסיסמאות, מפתחות הגישה וקוד המקור, וכן הדרכה על תפעול המערכת.</li>
+      <li><b>נכסי הלקוח</b> · תכנים, נתונים וחשבונות שהלקוח סיפק בעצמו נשארים בשליטתו המלאה בכל עת.</li>
+    </ul>
+
+    <h2 class="sec"><span class="n">9</span> סיום ההתקשרות</h2>
+    <ul class="t">
+      <li><b>הודעה מוקדמת</b> · כל צד רשאי לסיים את ההתקשרות בהודעה בכתב של <b>14 יום מראש</b>.</li>
+      <li><b>עבודה שבוצעה</b> · הסתיימה ההתקשרות אחרי שהעבודה החלה, תוסדר תמורה יחסית לעבודה שבוצעה בפועל עד מועד הסיום, וכל מה שנבנה עד אז יימסר ללקוח כפי שהוא (As-Is).</li>
+    </ul>
+
+    <h2 class="sec"><span class="n">10</span> תנאים נוספים</h2>
+    <ul class="t">
+      <li><b>סודיות</b> · הצדדים שומרים על המידע ההדדי, ובפרט על רשימות אנשי הקשר והנתונים של הלקוח.</li>
+      <li><b>פרטיות</b> · נותן השירות ישתמש בנתוני הלומדים ואנשי הקשר רק לצורך בניית המערכת ותפעולה.</li>
+      <li><b>אחריות</b> · נותן השירות פועל במקצועיות, אך אינו אחראי לתוצאות העסקיות של הלקוח או לתקלות במערכות צד שלישי (אחסון, דיוור, סליקה, Monday).</li>
+      <li><b>קרדיט</b> · נותן השירות רשאי לציין את הפרויקט בתיק העבודות שלו, אלא אם סוכם אחרת בכתב.</li>
+    </ul>
+
+    <div class="appendix">
+      <div class="ap-kick">נספח א'</div>
+      <h2 class="ap-title">הגנות טכנולוגיות ובינה מלאכותית</h2>
+      <p class="lead">נספח זה מהווה חלק בלתי נפרד מן ההסכם ומסדיר את השימוש ברכיבי בינה מלאכותית ובשירותי צד-שלישי.</p>
+
+      <h3 class="subsec"><span class="sn">1</span> דיוק המודל ו"הזיות" (Hallucinations)</h3>
+      <p class="t">הלקוח מצהיר ומסכים כי ידוע לו שהמערכת מבוססת על טכנולוגיית בינה מלאכותית (AI) ועיבוד שפה טבעית (LLM) של ספקי צד ג'. נותן השירות אינו אחראי על מידת הדיוק, ה"הזיות" (Hallucinations) או פלטים שגויים/לא צפויים שיופקו על ידי מודלים אלו. נותן השירות מתחייב לבצע אופטימיזציה (Prompt Engineering ואינטגרציה) לפי שיטות העבודה המקובלות, אך אינו ערב ל-100% דיוק של המודל הציבורי.</p>
+
+      <h3 class="subsec"><span class="sn">2</span> מגבלות קצב ומכסות (Rate Limits &amp; Token Exceeded)</h3>
+      <p class="t">באחריות הלקוח הבלעדית לוודא כי החשבונות ומפתחות ה-API שלו (כגון OpenAI, Google Cloud וכו') נמצאים בתנאי תשלום ומכסות (Tier/Limits) המתאימים לנפח הפעילות העסקית. נותן השירות אינו אחראי על השבתת המערכת או חסימתה הנובעת ממגבלות קצב, חריגה ממכסות טוקנים (Tokens) או הגבלות של ספקי צד ג'.</p>
+
+      <h3 class="subsec"><span class="sn">3</span> מנגנון הגשת תיקונים ופידבק</h3>
+      <p class="t">לצורך ייעול העבודה, דיוק בפרטים ומניעת עיכובים, על הלקוח לרכז את כל בקשות התיקונים בתוך <b>מסמך Google Docs מסודר אחד בלבד</b>, בצורה המפורטת ביותר שניתן (מיקום מדויק, הטקסט או הרכיב הרלוונטי, וההנחיה הרצויה במלואה) — כדי שנותן השירות יוכל לדייק בכל פרט ופרט. הרשימה תישלח במרוכז בסוף שלב הפיתוח. לא יתקבלו בקשות לתיקונים או שינויים באמצעות הודעות קוליות, הודעות טקסט (WhatsApp) או שיחות טלפוניות. נותן השירות יתחיל בביצוע סבב התיקונים אך ורק לאחר קבלת הרשימה המרוכזת, המפורטת והסופית.</p>
+
+      <h3 class="subsec"><span class="sn">4</span> הגבלת אחריות כספית (Limitation of Liability)</h3>
+      <p class="t">בשום מקרה לא יישא נותן השירות באחריות לנזקים עקיפים, תוצאתיים, אובדן רווחים, אובדן נתונים או פגיעה במוניטין של הלקוח כתוצאה משימוש במערכת או קריסתה. גבול האחריות הכולל והסופי של נותן השירות לכל נזק שייגרם במסגרת פרויקט זה, מכל סיבה שהיא, מוגבל לתקרה בגובה עלות הפרויקט לפי הסכם זה.</p>
+    </div>
+
+    <div class="sign">
+      <div class="box">
+        <div class="role">נותן השירות</div>
+        <canvas class="pad" id="pad1"></canvas>
+        <div class="pad-actions no-pdf"><button type="button" class="dlbtn" onclick="signDownload(1)">📥 חתום והורד עותק</button> <button type="button" onclick="clearPad(1)">נקה</button></div>
+        <div class="ln"><span class="nm">הילל אקנין</span> · חתימה ותאריך</div>
+      </div>
+      <div class="box">
+        <div class="role">הלקוח</div>
+        <canvas class="pad" id="pad2"></canvas>
+        <div class="pad-actions no-pdf"><button type="button" class="dlbtn" onclick="signDownload(2)">📥 חתום והורד עותק</button> <button type="button" onclick="clearPad(2)">נקה</button></div>
+        <div class="ln"><span class="nm" contenteditable="true">עופר לוי</span> · חתימה ותאריך</div>
+      </div>
+    </div>
+
+    <div class="foot">נבנה ע"י <b>הילל אקנין</b></div>
+  </div>
+</div>
+
+<script>
+  // ---------- מצב עריכה חופשית (שינוי כל טקסט במסמך) ----------
+  var EDITING = false;
+  function toggleEdit(){
+    EDITING = !EDITING;
+    var inner = document.querySelector('.inner');
+    inner.setAttribute('contenteditable', EDITING ? 'true' : 'false');
+    // הגנה נקודתית: רק משבצת הציור והכפתורים נעולים · כל הטקסט (כולל אזור החתימה) נערך
+    document.querySelectorAll('.pad, .pad-actions').forEach(function(e){ e.setAttribute('contenteditable','false'); });
+    document.body.classList.toggle('editing', EDITING);
+    document.getElementById('editBtn').textContent = EDITING ? '✅ סיום עריכה' : '✏️ מצב עריכה';
+  }
+
+  // ---------- מצב חתימות והורדות (נשמר במכשיר) ----------
+  var ST = { s1:false, s2:false, d1:false, d2:false };
+  try { ST = Object.assign(ST, JSON.parse(localStorage.getItem('contract_ofer_state') || '{}')); } catch(e){}
+  function saveST(){ try { localStorage.setItem('contract_ofer_state', JSON.stringify(ST)); } catch(e){} }
+
+  // ---------- חתימה דיגיטלית (canvas, עכבר + מגע) ----------
+  function setupPad(id, n){
+    var c = document.getElementById(id);
+    var ratio = window.devicePixelRatio || 1;
+    var rect = c.getBoundingClientRect();
+    c.width = rect.width * ratio; c.height = rect.height * ratio;
+    var ctx = c.getContext('2d');
+    ctx.scale(ratio, ratio);
+    ctx.strokeStyle = '#16202c'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    var drawing = false;
+    function pos(e){ var r=c.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left, y:t.clientY-r.top}; }
+    function start(e){ drawing=true; var p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); ST['s'+n]=true; saveST(); updateStatus(); e.preventDefault(); }
+    function move(e){ if(!drawing) return; var p=pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); e.preventDefault(); }
+    function end(){ drawing=false; }
+    c.addEventListener('mousedown',start); c.addEventListener('mousemove',move); window.addEventListener('mouseup',end);
+    c.addEventListener('touchstart',start,{passive:false}); c.addEventListener('touchmove',move,{passive:false}); c.addEventListener('touchend',end);
+  }
+  function clearPad(n){ var c=document.getElementById('pad'+n); c.getContext('2d').clearRect(0,0,c.width,c.height); ST['s'+n]=false; ST['d'+n]=false; saveST(); updateStatus(); }
+
+  // ---------- חתום והורד עותק לכל צד ----------
+  function signDownload(n){
+    if (!ST['s'+n]) { alert('יש לחתום במשבצת שלך לפני ההורדה.'); return; }
+    downloadPDF(function(){ ST['d'+n]=true; saveST(); updateStatus(); });
+  }
+
+  function updateStatus(){
+    var el = document.getElementById('statusText');
+    var bar = document.getElementById('statusBar');
+    if (!el) return;
+    if (ST.s1 && ST.s2 && ST.d1 && ST.d2) {
+      bar.style.background = 'rgba(58,138,109,.12)'; bar.style.borderBottomColor = '#3a8a6d';
+      el.style.color = '#2f8a5f';
+      el.textContent = '✓ ההסכם הושלם · שני הצדדים חתמו והורידו עותק. אפשר למחוק את הדף.';
+    } else {
+      var miss = [];
+      if (!ST.s1) miss.push('חתימת נותן השירות');
+      if (!ST.s2) miss.push('חתימת הלקוח');
+      if (ST.s1 && !ST.d1) miss.push('הורדת נותן השירות');
+      if (ST.s2 && !ST.d2) miss.push('הורדת הלקוח');
+      bar.style.background = ''; bar.style.borderBottomColor = '';
+      el.style.color = '';
+      el.textContent = '✍️ נותר: ' + miss.join(' · ');
+    }
+  }
+
+  window.addEventListener('load', function(){ setupPad('pad1',1); setupPad('pad2',2); updateStatus(); });
+
+  // ---------- הורדה כ-PDF ----------
+  function downloadPDF(cb){
+    var node = document.getElementById('doc');
+    html2canvas(node, { scale:2, backgroundColor:'#ffffff', onclone:function(d){
+      d.querySelectorAll('.no-pdf').forEach(function(e){ e.style.display='none'; });
+      // ניקוי ל-PDF: מסירים את ההדגשה הצהובה ואת מסגרת העריכה
+      d.querySelectorAll('.fill').forEach(function(e){ e.style.background='none'; e.style.color='#1a222e'; e.style.borderRadius='0'; });
+      var inr = d.querySelector('.inner'); if(inr){ inr.style.boxShadow='none'; }
+    }}).then(function(canvas){
+      var jsPDF = window.jspdf.jsPDF;
+      var pdf = new jsPDF('p','mm','a4');
+      var w = pdf.internal.pageSize.getWidth();
+      var ph = pdf.internal.pageSize.getHeight();
+      var h = canvas.height * w / canvas.width;
+      var img = canvas.toDataURL('image/png');
+      var pos = 0, left = h;
+      pdf.addImage(img,'PNG',0,pos,w,h);
+      left -= ph;
+      while(left > 0){ pos -= ph; pdf.addPage(); pdf.addImage(img,'PNG',0,pos,w,h); left -= ph; }
+      pdf.save('הסכם-התקשרות-עופר-לוי.pdf');
+      if (cb) cb();
+    });
+  }
+</script>
+</body>
+</html>
